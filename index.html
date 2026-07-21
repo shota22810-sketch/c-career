@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C Career株式会社</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Shippori+Mincho+B1:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+/* ── RESET & ROOT ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --acc:#E8662C; --acc2:#F07840; --acc-t:#fff;
+  --ink:#09090B; --ink2:#111116; --ink3:#18181F;
+  --snow:#FFFFFF; --snow2:#F5F5F7; --snow3:#EBEBED;
+  --tw:#F2F2F5; --tw2:rgba(242,242,245,.55); --tw3:rgba(242,242,245,.28);
+  --tb:#0A0A0E; --tb2:#3A3A45; --tb3:#7A7A85;
+  --r:10px; --r2:20px; --rpill:100px;
+  --f-sans:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;
+  --f-mincho:'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',serif;
+  --f-serif:'Cormorant Garamond','Times New Roman',serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-sans);background:var(--snow);color:var(--tb);overflow-x:hidden;word-break:auto-phrase;line-break:strict;line-height:1.75}
+
+/* ── SCROLL PROGRESS BAR ── */
+#scroll-bar{position:fixed;top:0;left:0;height:2px;z-index:9999;width:0%;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 8px rgba(232,102,44,.6);transition:width .1s linear}
+
+/* ── GRAIN TEXTURE ── */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:8888;opacity:.04;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ── NAV ── */
+#main-nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:0 72px;height:72px;background:rgba(9,9,11,.94);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.055);transition:background .3s}
+#main-nav.scrolled{background:rgba(9,9,11,.98);box-shadow:0 4px 40px rgba(0,0,0,.4)}
+.nav-logo img{display:block}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{font-size:.6rem;font-weight:700;letter-spacing:3px;color:rgba(242,242,245,.6);text-decoration:none;text-transform:uppercase;transition:color .2s;cursor:pointer}
+.nav-links a:hover{color:var(--tw)}
+.nav-cta{font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;background:var(--acc);color:#fff;padding:10px 24px;border-radius:var(--rpill);transition:background .2s,transform .2s;cursor:pointer;border:none}
+.nav-cta:hover{background:var(--acc2);transform:translateY(-1px)}
+
+/* ── KEYFRAMES ── */
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+
+/* ── FADE-IN ── */
+.fi{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.fi.on{opacity:1;transform:none}
+
+/* ── HERO ── */
+#hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 72px 72px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg-img{width:100%;height:100%;object-fit:cover;filter:brightness(.38) saturate(.7)}
+.hero-bg-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(9,9,11,.85) 0%,rgba(9,9,11,.3) 100%)}
+.hero-inner{position:relative;z-index:2;max-width:900px}
+.hero-label{font-size:.52rem;font-weight:700;letter-spacing:6px;color:var(--acc);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:12px}
+.hero-label::before{content:'';width:32px;height:1px;background:var(--acc)}
+.hero-h1{font-size:clamp(3.2rem,7.5vw,8rem);font-weight:800;line-height:1.05;letter-spacing:-.5px;color:var(--tw);margin-bottom:36px;font-family:var(--f-mincho)}
+.hero-h1 em{display:block;font-style:italic;color:var(--acc);font-family:var(--f-serif);font-size:1.12em;letter-spacing:-4px;line-height:.95}
+.hero-sub{font-size:.9rem;color:var(--tw2);line-height:2;max-width:480px;margin-bottom:48px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{background:var(--acc);color:#fff;border:none;padding:16px 40px;border-radius:var(--rpill);font-size:.75rem;font-weight:700;letter-spacing:1px;cursor:pointer;text-decoration:none;transition:background .2s,transform .2s,box-shadow .2s;display:inline-flex;align-items:center}
+.btn-primary:hover{background:var(--acc2);transform:translateY(-2px);box-shadow:0 12px 32px rgba(232,102,44,.35)}
+.btn-ghost{background:transparent;color:var(--tw);border:1px solid rgba(242,242,245,.3);padding:16px 40px;border-radius:var(--rpill);font-size:.75rem;font-weight:700;letter-spacing:1px;cursor:pointer;text-decoration:none;transition:border-color .2s,color .2s;display:inline-flex;align-items:center}
+.btn-ghost:hover{border-color:var(--tw);color:var(--tw)}
+.hero-stats{position:absolute;bottom:72px;right:72px;z-index:2;display:flex;gap:48px}
+.hero-stat{text-align:right}
+.hs-num{display:block;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:900;letter-spacing:-2px;color:var(--acc);line-height:1;font-family:var(--f-serif)}
+.hs-num small{font-size:.5em}
+.hs-label{font-size:.5rem;letter-spacing:4px;text-transform:uppercase;color:var(--tw3)}
+.hero-scroll{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.45rem;letter-spacing:4px;color:var(--tw3);text-transform:uppercase}
+.hero-scroll span{width:1px;height:40px;background:linear-gradient(to bottom,rgba(242,242,245,0),rgba(242,242,245,.4));animation:fadeUp 2s ease infinite}
+
+/* ── TICKER ── */
+.ticker-strip{background:var(--ink2);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);overflow:hidden;height:52px;display:flex;align-items:center}
+.ticker-inner{display:flex;white-space:nowrap;animation:ticker 24s linear infinite;gap:0}
+.ticker-inner span{font-size:.58rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(242,242,245,.22);padding:0 24px}
+.ticker-inner .sep{color:var(--acc);opacity:.5;padding:0}
+
+/* ── SECTION COMMONS ── */
+.sec-inner{max-width:1140px;margin:0 auto;padding:120px 72px}
+.sec-head{margin-bottom:72px}
+.sec-head.light .sec-h2{color:var(--tw)}
+.sec-head.light .sec-tag{color:var(--acc)}
+.sec-tag{display:inline-block;font-size:.52rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+.sec-h2{font-size:clamp(2.5rem,5vw,4.5rem);font-weight:800;letter-spacing:-.5px;line-height:1.08;color:var(--tb);font-family:var(--f-mincho)}
+
+/* ── COMPANY SNAP ── */
+#company-snap{background:var(--snow2)}
+.snap-inner{max-width:1140px;margin:0 auto;padding:100px 72px}
+.snap-tag{font-size:.52rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--acc);margin-bottom:48px;display:block}
+.snap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--acc)}
+.snap-item{padding:48px 40px;border-right:1px solid var(--snow3);position:relative}
+.snap-item:last-child{border-right:none}
+.snap-num{font-size:clamp(3.2rem,5.5vw,5rem);font-weight:900;letter-spacing:-4px;line-height:1;color:var(--acc);font-family:var(--f-serif)}
+.snap-unit{font-size:1.8rem;font-weight:900;color:var(--acc);vertical-align:super}
+.snap-label{font-size:.68rem;color:var(--tb2);margin-top:12px;letter-spacing:.5px}
+.snap-grid--second{border-top:1px solid var(--snow3);margin-top:0}
+.snap-grid--second .snap-item{padding-top:36px;padding-bottom:36px}
+.snap-num--placeholder{color:var(--tb3);letter-spacing:0;font-family:var(--f-serif)}
+
+/* ── COMPANY TABLE ── */
+.company-table{width:100%;border-collapse:collapse;margin-top:0}
+.company-table th,.company-table td{padding:20px 24px;border-bottom:1px solid var(--snow3);font-size:.9rem;text-align:left}
+.company-table th{width:200px;font-weight:700;color:var(--tb3);font-size:.68rem;letter-spacing:2px;text-transform:uppercase}
+.company-table td{color:var(--tb)}
+.company-table tr:last-child th,.company-table tr:last-child td{border-bottom:none}
+
+/* ── CONTACT ── */
+#contact{background:var(--ink);text-align:center}
+.contact-inner{max-width:760px;margin:0 auto;padding:160px 72px}
+.contact-inner .sec-h2{color:var(--tw);margin-bottom:24px}
+.contact-inner .sec-tag{color:var(--acc)}
+.contact-sub{font-size:.9rem;color:var(--tw2);line-height:2;margin-bottom:64px}
+.contact-actions{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.contact-btn{display:inline-flex;align-items:center;padding:18px 48px;border-radius:var(--rpill);font-size:.75rem;font-weight:700;letter-spacing:1px;text-decoration:none;transition:all .25s}
+.contact-btn{background:var(--acc);color:#fff}
+.contact-btn:hover{background:var(--acc2);transform:translateY(-2px);box-shadow:0 12px 32px rgba(232,102,44,.35)}
+.contact-btn--ghost{background:transparent;color:var(--tw);border:1px solid rgba(242,242,245,.3)}
+.contact-btn--ghost:hover{border-color:var(--tw);background:rgba(242,242,245,.07)}
+
+/* ── FOOTER ── */
+footer{background:var(--ink2);border-top:1px solid rgba(255,255,255,.05)}
+.footer-inner{max-width:1140px;margin:0 auto;padding:80px 72px 56px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:64px}
+.footer-brand p{font-size:.8rem;color:var(--tw2);margin-top:16px;line-height:1.8}
+.footer-col h4{font-size:.52rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+.footer-col{display:flex;flex-direction:column;gap:0}
+.footer-col a{font-size:.82rem;color:var(--tw2);text-decoration:none;padding:6px 0;transition:color .2s;cursor:pointer}
+.footer-col a:hover{color:var(--tw)}
+.footer-bottom{max-width:1140px;margin:0 auto;padding:24px 72px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center}
+.footer-bottom span{font-size:.7rem;color:var(--tw3)}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:.7rem;color:var(--tw3);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--tw2)}
+
+/* ── CURSOR GLOW ── */
+#cursor-glow{position:fixed;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(232,102,44,.06) 0%,transparent 70%);pointer-events:none;z-index:1;transition:opacity .3s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  #main-nav{padding:0 32px}
+  .sec-inner,.snap-inner,.contact-inner{padding-left:32px;padding-right:32px}
+  #hero{padding:0 32px 64px}
+  .hero-stats{right:32px;bottom:64px}
+  .snap-grid{grid-template-columns:1fr 1fr}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:40px}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hero-h1{letter-spacing:-3px}
+  .hero-stats{display:none}
+  .footer-inner{grid-template-columns:1fr}
+  .sec-inner,.snap-inner,.contact-inner{padding-left:20px;padding-right:20px}
+  #hero{padding:0 20px 48px}
+  .footer-bottom{flex-direction:column;gap:16px;text-align:center;padding-left:20px;padding-right:20px}
+}
+  </style>
+</head>
+<body>
+
+<div id="scroll-bar"></div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA+kAAAExCAYAAAAAz+MUAAEAAElEQVR4nOy9d3fcOLav/WyQlZQlS07t7p4zJ6z7/b/Ke+9a55xJ3W23g7JKlUliv3+AYLFYVQq2LKln9uMlS1VMIEiC+GEHiKpiGIZhGIZhGIZhGMbTk5pINwzDMAzDMAzDMIynR0QQE+mGYRiGYRiGYRiG8TxwT10AwzAMwzAMwzAMwzACJtINwzAMwzAMwzAM45lgIt0wDMMwDMMwDMMwngkm0g3DMAzDMAzDMAzjmWAi3TAMwzAMwzAMwzCeCSbSDcMwDMMwDMMwDOOZYCLdMAzDMAzDMAzDMJ4JJtINwzAMwzAMwzAM45lgIt0wDMMwDMMwDMMwngkm0g3DMAzDMAzDMAzjmWAi3TAMwzAMwzAMwzCeCSbSDcMwDMMwDMMwDOOZYCLdMAzDMAzDMAzDMJ4JJtINwzAMwzAMwzAM45lgIt0wDMMwDMMwDMMwngkm0g3DMAzDMAzDMAzjmWAi3TAMwzAMwzAMwzCeCSbSDcMwDMMwDMMwDOOZYCLdMAzDMAzDMAzDMJ4JJtINwzAMwzAMwzAM45lgIt0wDMMwDMMwDMMwngnpUxfAMAzDMAzDMAzDWETvsa58t1J8PTeXPyxdLvdzPJPHx0S6YRiGYRiGYRiG8cg0ZbwJ9IiJdMMwDMMwDMMwjCdCdVGsStSqGmSsrhGvAiC6/B2gKiu/X2/f/gaBLKv3vHwkbfy9vIas+OtfERPphmEYhmEYhmEYT0gU6tLQpl4FDwuaVTV8FAm/3TqL9Co9LnGBNr78PqLYl79d9TkeV1eUu16ef21MpBuGYRiGYRiGYTwHtCmeFxaiBOEbxHn4rjK5s97qHldQtDxGHBR4AEH8lVrbMxfvJssXMZFuGIZhGIZhGIbxhKwTqa60lnvmWlhFkVKwy73iuoM4V/WoKuLcdxfHzanE5hb1+W+bbmwZE+mGYRiGYRiGYRhPSamvpfxfS4t4JbslLlMcwVU8LPNouUxRPIJjMTx9HtZes6CvihKXm1zddeHX2kzsjeW6uHQlTuZC3VjGRLphGIZhGIZhGMZzoaGlZeHHg/iFpVpfS5eFsy/lsFS+5VK6ud8lFv0b4sZvUevLdvzvFxv/R8NEumEYhmEYhmEYxiPTzOreFKiC1DRysIQ7PJCXsluBpPyRxW10aXfz/ZZx6KpShcBLpe2bGdhX7GetZX3N96vEehxMWFjZRHrERLphGIZhGIZhGMYTEHO41a3ciyuUP3gEj0gOUuDUl47xXhBFSAlinbkfedTBzgXxLSvUsuryMalnYQ88XNy4ifC7YCLdMAzDMAzDMAzjqVkS6Fr7raC+FOgzRXPQAqStOJVqTraGCNY4Txt1x3UJel1rbvPVZqvc23UxE3vcX8MKvxBMv4ra3O2yVCajjol0wzAMwzAMwzCMJ+D2GdAaCd/yTMmHkM3CT9qB9obS7kIr+ry7+c5r3u++XJzEY1f7X6ZuOY+u9XfLxG6W8ofARLphGIZhGIZhGI9MFRsu9QzsDA==" alt="C Career" height="32">
+  </a>
+  <ul class="nav-links">
+    <li><a href="about.html" target="_blank">COMPANY</a></li>
+    <li><a href="business.html" target="_blank">BUSINESS</a></li>
+    <li><a href="strengths.html" target="_blank">STRENGTHS</a></li>
+    <li><a href="culture.html" target="_blank">CULTURE</a></li>
+    <li><a href="news.html" target="_blank">NEWS</a></li>
+    <li><a href="news.html" target="_blank">FAQ</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">CONTACT</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1600&q=80&auto=format&fit=crop" alt="" class="hero-bg-img">
+    <div class="hero-bg-overlay"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-label">WORK HARD. PLAY HARDER</div>
+    <h1 class="hero-h1">
+      人の挑戦が、<br>
+      <em>社会を動かす。</em>
+    </h1>
+    <p class="hero-sub">新卒・中途のキャリア支援から法人向けのコスト最適化まで。<br>全国800名超の「挑戦する力」で、企業と人の成長を後押しします。</p>
+    <div class="hero-actions">
+      <a href="business.html" target="_blank" class="btn-primary">事業を見る</a>
+      <a href="#contact" class="btn-ghost">お問い合わせ</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="hs-num">800<small>+</small></span><span class="hs-label">Members</span></div>
+    <div class="hero-stat"><span class="hs-num">1,000<small>+</small></span><span class="hs-label">Supported</span></div>
+    <div class="hero-stat"><span class="hs-num">2018</span><span class="hs-label">Established</span></div>
+  </div>
+  <div class="hero-scroll"><span></span>SCROLL</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-strip">
+  <div class="ticker-inner">
+    <span>CAREER TRANSITION</span><span class="sep">—</span>
+    <span>CONSULTING SUPPORT</span><span class="sep">—</span>
+    <span>BUSINESS MATCHING</span><span class="sep">—</span>
+    <span>ROOKIE MAP</span><span class="sep">—</span>
+    <span>CAREER TRANSITION</span><span class="sep">—</span>
+    <span>CONSULTING SUPPORT</span><span class="sep">—</span>
+    <span>BUSINESS MATCHING</span><span class="sep">—</span>
+    <span>ROOKIE MAP</span><span class="sep">—</span>
+  </div>
+</div>
+
+<!-- COMPANY SNAP -->
+<section id="company-snap">
+  <div class="snap-inner">
+    <div class="snap-tag fi">Numbers</div>
+    <div class="snap-grid">
+      <div class="snap-item fi">
+        <span class="snap-num" data-count="1000">0</span><span class="snap-unit">+</span>
+        <p class="snap-label">累計支援実績</p>
+      </div>
+      <div class="snap-item fi">
+        <span class="snap-num" data-count="800">0</span><span class="snap-unit">+</span>
+        <p class="snap-label">全国メンバー数</p>
+      </div>
+      <div class="snap-item fi">
+        <span class="snap-num" data-count="90">0</span><span class="snap-unit">%</span>
+        <p class="snap-label">インターン未経験スタート</p>
+      </div>
+      <div class="snap-item fi">
+        <span class="snap-num">2018</span><span class="snap-unit"></span>
+        <p class="snap-label">創業年</p>
+      </div>
+    </div>
+    <div class="snap-grid snap-grid--second fi">
+      <div class="snap-item">
+        <span class="snap-num snap-num--placeholder">—</span>
+        <p class="snap-label">年間新卒支援数</p>
+      </div>
+      <div class="snap-item">
+        <span class="snap-num snap-num--placeholder">—</span>
+        <p class="snap-label">中途支援数</p>
+      </div>
+      <div class="snap-item">
+        <span class="snap-num snap-num--placeholder">—</span>
+        <p class="snap-label">採用コンサルティング社数</p>
+      </div>
+      <div class="snap-item">
+        <span class="snap-num snap-num--placeholder">—</span>
+        <p class="snap-label">コスト削減導入社数</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT TEASER -->
+<section style="background:#FFFFFF;padding:120px 72px">
+  <div style="max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center">
+    <div>
+      <span class="sec-tag">About Us</span>
+      <h2 class="sec-h2" style="margin-top:16px;margin-bottom:32px">挑戦する人の<br>最高のパートナーへ。</h2>
+      <p style="font-size:.92rem;color:#3A3A45;line-height:2.2;margin-bottom:40px">C Career株式会社は、「挑戦する全ての人を支援する」をミッションに、新卒・中途採用支援とコスト最適化コンサルティングを展開。全国800名超のメンバーと共に、個人と企業の成長を加速させます。</p>
+      <a href="about.html" target="_blank" class="btn-primary">会社について →</a>
+    </div>
+    <div style="border-radius:20px;overflow:hidden;aspect-ratio:4/3">
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&q=80&auto=format&fit=crop" alt="About" style="width:100%;height:100%;object-fit:cover">
+    </div>
+  </div>
+</section>
+
+<!-- COMPANY OVERVIEW -->
+<section id="company-overview" style="background:var(--snow2)">
+  <div class="sec-inner">
+    <div class="sec-head fi">
+      <span class="sec-tag">Company</span>
+      <h2 class="sec-h2">会社概要</h2>
+    </div>
+    <table class="company-table fi">
+      <tr><th>会社名</th><td>C Career株式会社</td></tr>
+      <tr><th>設立</th><td>2018年</td></tr>
+      <tr><th>代表取締役</th><td>石井 宏樹</td></tr>
+      <tr><th>メンバー数</th><td>800名以上（インターン含む）</td></tr>
+      <tr><th>事業内容</th><td>新卒・中途採用支援、コスト最適化コンサルティング</td></tr>
+      <tr><th>本社所在地</th><td>〒101-0042 東京都千代田区神田東松下町10−５ 翔和神田ビル 4F Ⅱ</td></tr>
+      <tr><th>電話番号</th><td>045-900-9289</td></tr>
+      <tr><th>営業時間</th><td>10:00〜19:00（土日祝除く）</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="sec-head light fi">
+      <span class="sec-tag">Contact</span>
+      <h2 class="sec-h2">まずは、お気軽に<br>ご相談を。</h2>
+      <p class="contact-sub">採用支援・コスト最適化・インターン募集など、<br>どんなご相談もお気軽にどうぞ。</p>
+    </div>
+    <div class="contact-actions fi">
+      <a href="mailto:info@ccareer.co.jp" class="contact-btn">メールで問い合わせ</a>
+      <a href="tel:0120-000-000" class="contact-btn contact-btn--ghost">電話で問い合わせ</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA+kAAAExCAYAAAAAz+MUAAEAAElEQVR4nOy9d3fcOLav/WyQlZQlS07t7p4zJ6z7/b/Ke+9a55xJ3W23g7JKlUliv3+AYLFYVQq2LKln9uMlS1VMIEiC+GEHiKpiGIZhGIZhGIZhGMbTk5pINwzDMAzDMAzDMIynR0QQE+mGYRiGYRiGYRiG8TxwT10AwzAMwzAMwzAMwzACJtINwzAMwzAMwzAM45lgIt0wDMMwDMMwDMMwngkm0g3DMAzDMAzDMAzjmWAi3TAMwzAMwzAMwzCeCSbSDcMwDMMwDMMwDOOZYCLdMAzDMAzDMAzDMJ4JJtINwzAMwzAMwzAM45lgIt0wDMMwDMMwDMMwngkm0g3DMAzDMAzDMAzjmWAi3TAMwzAMwzAMwzCeCSbSDcMwDMMwDMMwDOOZYCLdMAzDMAzDMAzDMJ4JJtINwzAMwzAMwzAM45lgIt0wDMMwDMMwDMMwngkm0g3DMAzDMAzDMAzjmWAi3TAMwzAMwzAMwzCeCSbSDcMwDMMwDMMwDOOZYCLdMAzDMAzDMAzDMJ4JJtINwzAMwzAMwzAM45lgIt0wDMMwDMMwDMMwngnpUxfAMAzDMAzDMAzDWETvsa58t1J8PTeXPyxdLvdzPJPHx0S6YRiGYRiGYRiG8cg0ZbwJ9IiJdMMwDMMwDMMwjCdCdVGsStSqGmSsrhGvAiC6/B2gKiu/X2/f/gaBLKv3vHwkbfy9vIas+OtfERPphmEYhmEYhmEYT0gU6tLQpl4FDwuaVTV8FAm/3TqL9Co9LnGBNr78PqLYl79d9TkeV1eUu16ef21MpBuGYRiGYRiGYTwHtCmeFxaiBOEbxHn4rjK5s97qHldQtDxGHBR4AEH8lVrbMxfvJssXMZFuGIZhGIZhGIbxhKwTqa60lnvmWlhFkVKwy73iuoM4V/WoKuLcdxfHzanE5hb1+W+bbmwZE+mGYRiGYRiGYRhPSamvpfxfS4t4JbslLlMcwVU8LPNouUxRPIJjMTx9HtZes6CvihKXm1zddeHX2kzsjeW6uHQlTuZC3VjGRLphGIZhGIZhGMZzoaGlZeHHg/iFpVpfS5eFsy/lsFS+5VK6ud8lFv0b4sZvUevLdvzvFxv/R8NEumEYhmEYhmEYxiPTzOreFKiC1DRysIQ7PJCXsluBpPyRxW10aXfz/ZZx6KpShcBLpe2bGdhX7GetZX3N96vEehxMWFjZRHrERLphGIZhGIZhGMYTEHO41a3ciyuUP3gEj0gOUuDUl47xXhBFSAlinbkfedTBzgXxLSvUsuryMalnYQ88XNy4ifC7YCLdMAzDMAzDMAzjqVkS6Fr7raC+FOgzRXPQAqStOJVqTraGCNY4Txt1x3UJel1rbvPVZqvc23UxE3vcX8MKvxBMv4ra3O2yVCajjol0wzAMwzAMwzCMJ+D2GdAaCd/yTMmHkM3CT9qB9obS7kIr+ry7+c5r3u++XJzEY1f7X6ZuOY+u9XfLxG6W8ofARLphGIZhGIZhGI9MFRsu9QzsDA==" alt="C Career" height="28">
+      <p>挑戦する全ての人を支援する</p>
+    </div>
+    <nav class="footer-nav" style="display:contents">
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="about.html" target="_blank">About Us</a>
+        <a href="about.html" target="_blank">CEO Message</a>
+        <a href="company.html" target="_blank">会社概要</a>
+        <a href="news.html" target="_blank">News</a>
+      </div>
+      <div class="footer-col">
+        <h4>Business</h4>
+        <a href="business.html" target="_blank">新卒支援事業</a>
+        <a href="business.html" target="_blank">転職支援事業</a>
+        <a href="business.html" target="_blank">コスト最適化事業</a>
+      </div>
+      <div class="footer-col">
+        <h4>Join Us</h4>
+        <a href="culture.html" target="_blank">Culture</a>
+        <a href="recruit.html" target="_blank">Recruit</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 C Career株式会社</span>
+    <div class="footer-links">
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">利用規約</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── SCROLL PROGRESS BAR ── */
+const scrollBar = document.getElementById('scroll-bar');
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+  if (scrollBar) scrollBar.style.width = pct + '%';
+}, { passive: true });
+
+/* ── NAV SCROLLED CLASS ── */
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav && nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ── FADE IN ── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fi').forEach(el => io.observe(el));
+
+/* ── NUMBER COUNTER ── */
+const snapNums = document.querySelectorAll('.snap-num[data-count]');
+const cntObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = +el.dataset.count;
+    const duration = 1800;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min((now - start) / duration, 1);
+      el.textContent = Math.floor(t * target).toLocaleString();
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toLocaleString();
+    };
+    requestAnimationFrame(tick);
+    cntObserver.unobserve(el);
+  });
+}, { threshold: .3 });
+snapNums.forEach(el => cntObserver.observe(el));
+
+/* ── CURSOR GLOW ── */
+const cursorGlow = document.createElement('div');
+cursorGlow.id = 'cursor-glow';
+document.body.appendChild(cursorGlow);
+let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+let cx = mx, cy = my;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function animCursor() {
+  cx += (mx - cx) * 0.08; cy += (my - cy) * 0.08;
+  cursorGlow.style.transform = `translate(${cx - 200}px,${cy - 200}px)`;
+  requestAnimationFrame(animCursor);
+})();
+</script>
+
+</body>
+</html>
